@@ -1,10 +1,12 @@
-# MedChat
+# MedNet
+
+*Originally a 2024 Colab prototype (Llama 2, Claude 3); rebuilt in 2026 as a tested, runnable app.*
 
 A retrieval-augmented generation (RAG) chatbot that answers health questions from your own medical PDFs, with citations. You can ask Claude, Amazon Nova or Azure OpenAI, or compare their answers side by side on the same retrieved passages.
 
 **Stack:** Python, Streamlit, LangChain, Amazon Bedrock (Claude Sonnet 4.6, Amazon Nova 2 Lite, Titan Text Embeddings V2), FAISS, optional Azure OpenAI, pytest.
 
-> MedChat gives general information from the documents you load. It is not medical advice.
+> MedNet gives general information from the documents you load. It is not medical advice.
 
 ## How it works
 
@@ -25,7 +27,7 @@ tests/              26 pytest tests (run offline with fake models)
   fixtures/         Two small sample PDFs used by the tests
 data/               Put your PDFs here (ignored by git)
 .env.example        Settings template
-CHANGES.md          What changed from the original notebook, and why
+DESIGN_NOTES.md     What changed from the 2024 prototype, and why
 ```
 
 ## Setup
@@ -74,4 +76,5 @@ The tests use fake embeddings and fake chat models, so they need no AWS or Azure
 - Each question is answered on its own; there is no conversation memory.
 - Scanned PDFs (images of text) need OCR before they can be indexed.
 - Indexing calls the embedding model once per chunk, so a large book takes several minutes.
-- Bedrock retires models over time (Claude Sonnet 4.6 is supported until at least February 2027). Model IDs live in `.env`, so switching is a one-line change.
+- Bedrock retires models over time. Model IDs live in `.env`, so switching is a one-line change.
+- There is no evaluation set yet, so answer quality has not been measured (see `DESIGN_NOTES.md`).

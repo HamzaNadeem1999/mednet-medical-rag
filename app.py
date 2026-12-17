@@ -1,4 +1,4 @@
-"""MedChat: a Streamlit app for asking health questions about your own medical PDFs.
+"""MedNet: a Streamlit app for asking health questions about your own medical PDFs.
 
 Run with:  streamlit run app.py
 """
@@ -16,7 +16,7 @@ PDF_FOLDER = os.getenv("PDF_FOLDER") or "data"
 INDEX_FOLDER = os.getenv("INDEX_FOLDER") or "faiss_index"
 
 DISCLAIMER = (
-    "MedChat gives general information from the documents you load. It is not medical "
+    "MedNet gives general information from the documents you load. It is not medical "
     "advice and it can make mistakes. For personal health concerns, talk to a doctor. "
     "In an emergency, call your local emergency number."
 )
@@ -81,8 +81,8 @@ def show_sources(chunks):
 
 
 def main():
-    st.set_page_config(page_title="MedChat", page_icon="🩺")
-    st.title("MedChat")
+    st.set_page_config(page_title="MedNet", page_icon="🩺")
+    st.title("MedNet")
     st.caption("Ask health questions and get answers drawn from your own medical PDFs, with sources.")
     st.warning(DISCLAIMER)
     show_sidebar()

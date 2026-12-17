@@ -64,7 +64,7 @@ def check(label: str, action) -> bool:
 
 def main() -> None:
     region = rag._region()
-    print(f"\nChecking MedChat setup (AWS region: {region})\n")
+    print(f"\nChecking MedNet setup (AWS region: {region})\n")
 
     if not check("AWS credentials", lambda: boto3.client("sts", region_name=region).get_caller_identity()["Arn"]):
         print("\nFix your AWS credentials first, then run this again.\n")

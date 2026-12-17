@@ -1,4 +1,4 @@
-"""Core logic for MedChat: load PDFs, build a FAISS index, retrieve passages, answer.
+"""Core logic for MedNet: load PDFs, build a FAISS index, retrieve passages, answer.
 
 There is no Streamlit code in this file, so all of it can be unit-tested
 without a browser, AWS credentials or network access (see tests/).
@@ -56,7 +56,7 @@ BEDROCK_MODELS = {
 # Prompt
 # ---------------------------------------------------------------------------
 
-SYSTEM_PROMPT = """You are MedChat, an assistant that answers health questions using ONLY the numbered reference excerpts you are given.
+SYSTEM_PROMPT = """You are MedNet, an assistant that answers health questions using ONLY the numbered reference excerpts you are given.
 
 Rules:
 - Base every statement on the excerpts. If they do not contain the answer, reply "I couldn't find this in the provided documents." Do not use outside knowledge.
